@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CyberFoundations Live Mission: From The Grid to Cloud Heights" />
+  <title>From The Grid to Cloud Heights | CyberFoundations Live Mission</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">CVI</div>
+      <div>
+        <div class="eyebrow">CyberFoundations · Live Mission</div>
+        <div class="brand-title">From The Grid to Cloud Heights</div>
+      </div>
+    </div>
+    <div class="status-pill" id="overallStatus">Mission 1 of 8</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Week 5 → Week 6 Bridge Experience</div>
+        <h1>Prove it before you blame it.</h1>
+        <p>Travel from The Grid into Cloud Heights by solving eight visual missions. Every mission restores another part of the route.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" data-jump="mission-1">Start Mission</button>
+          <button class="secondary-btn" id="resetAll">Reset Progress</button>
+        </div>
+      </div>
+
+      <div class="journey-map">
+        <div class="district">
+          <div class="district-icon">▦</div><strong>THE GRID</strong><span>Week 5</span>
+        </div>
+        <div class="route-line">
+          <span class="route-node completed" data-node="1">1</span>
+          <span class="route-node" data-node="2">2</span>
+          <span class="route-node" data-node="3">3</span>
+          <span class="route-node" data-node="4">4</span>
+          <span class="route-node" data-node="5">5</span>
+          <span class="route-node" data-node="6">6</span>
+          <span class="route-node" data-node="7">7</span>
+          <span class="route-node" data-node="8">8</span>
+        </div>
+        <div class="district">
+          <div class="district-icon">▥</div><strong>CLOUD HEIGHTS</strong><span>Week 6</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission-status-board">
+      <div class="board-title">Cloud Heights Status</div>
+      <div class="status-grid">
+        <div class="system-status active" data-system="1"><span>01</span> Neighborhood</div>
+        <div class="system-status" data-system="2"><span>02</span> Toolkit</div>
+        <div class="system-status" data-system="3"><span>03</span> Ladder</div>
+        <div class="system-status" data-system="4"><span>04</span> Cloud VM</div>
+        <div class="system-status" data-system="5"><span>05</span> Network Evidence</div>
+        <div class="system-status" data-system="6"><span>06</span> Door 22</div>
+        <div class="system-status" data-system="7"><span>07</span> Incident Board</div>
+        <div class="system-status" data-system="8"><span>08</span> Analyst Statement</div>
+      </div>
+    </section>
+
+    <section class="mission" id="mission-1">
+      <div class="mission-heading">
+        <div><div class="mission-kicker">Mission 01 · Week 5 Recall</div><h2>Find Your Neighbor</h2>
+        <p>For this <strong>/24</strong> example, decide whether Ivy goes directly to the destination or sends traffic to the gateway.</p></div>
+        <div class="difficulty">Warm-up</div>
+      </div>
+      <div class="scene neighborhood-scene">
+        <div class="street-label">10.20.5 STREET</div>
+        <div class="houses">
+          <div class="house"><span>.10</span><small>DNS</small></div>
+          <div class="house target-house"><span>.20</span><small>Archive</small></div>
+          <div class="house ivy-house"><span>.42</span><small>IVY</small></div>
+          <div class="house"><span>.99</span><small>Workstation</small></div>
+        </div>
+        <div class="gateway">GATEWAY · 10.20.5.1</div>
+        <div class="highway">OUTBOUND HIGHWAY</div>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-label">Destination</div>
+        <div class="big-code" id="neighborDestination">10.20.5.20</div>
+        <p>Ivy is <code>10.20.5.42/24</code>. Which route should she use?</p>
+        <div class="choice-row">
+          <button class="choice-btn" data-neighbor-choice="direct">Go Direct</button>
+          <button class="choice-btn" data-neighbor-choice="gateway">Use Gateway</button>
+        </div>
+        <div class="feedback" id="neighborFeedback" role="status"></div>
+      </div>
+    </section>
+
+    <section class="mission" id="mission-2">
+      <div class="mission-heading">
+        <div><div class="mission-kicker">Mission 02 · Week 5 Retrieval</div><h2>Pack the Troubleshooting Bag</h2>
+        <p>Match each question to the tool that actually answers it.</p></div>
+        <div class="difficulty">Warm-up</div>
+      </div>
+      <div class="scene toolkit-scene">
+        <div class="toolbag"><div class="toolbag-title">FIELD KIT</div><div class="toolbag-slot" id="toolbagSlot">Drop the right command here</div></div>
+        <div class="tool-rack">
+          <button class="tool-chip">ip addr</button><button class="tool-chip">ip route</button>
+          <button class="tool-chip">ping</button><button class="tool-chip">traceroute</button>
+          <button class="tool-chip">dig</button><button class="tool-chip">curl</button>
+        </div>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-label">Question</div><h3 id="toolQuestion"></h3>
+        <div class="feedback" id="toolFeedback" role="status"></div>
+      </div>
+    </section>
+
+    <section class="mission" id="mission-3">
+      <div class="mission-heading">
+        <div><div class="mission-kicker">Mission 03 · Week 5 Method</div><h2>Build the Ladder</h2>
+        <p>Put the troubleshooting steps in the order that helps you work outward instead of guessing.</p></div>
+        <div class="difficulty">Practice</div>
+      </div>
+      <div class="ladder-workspace"><div class="ladder-bank" id="ladderBank"></div><div class="ladder-slots" id="ladderSlots"></div></div>
+      <div class="feedback" id="ladderFeedback" role="status"></div>
+    </section>
+
+    <section class="mission" id="mission-4">
+      <div class="mission-heading">
+        <div><div class="mission-kicker">Mission 04 · Week 6 Arrival</div><h2>Enter Cloud Heights</h2>
+        <p>Before running Linux commands, identify what a successful remote shell has already proven.</p></div>
+        <div class="difficulty">Practice</div>
+      </div>
+      <div class="scene cloud-entry-scene">
+        <div class="cloud-tower"><div class="tower-label">CLOUD HEIGHTS</div><div class="bastion-desk">BASTION · GUARDED FRONT DESK</div></div>
+        <div class="proof-stack">
+          <button class="proof-item">VM is running</button><button class="proof-item">Bastion path opened</button>
+          <button class="proof-item">SSH service answered</button><button class="proof-item">Username accepted</button>
+          <button class="proof-item">Password accepted</button><button class="proof-item">Remote shell opened</button>
+        </div>
+      </div>
+      <div class="feedback" id="proofFeedback" role="status">Select everything proven once you are at the remote shell.</div>
+    </section>
+
+    <section class="mission" id="mission-5">
+      <div class="mission-heading">
+        <div><div class="mission-kicker">Mission 05 · Live Evidence</div><h2>The Network Is Down… Right?</h2>
+        <p>A failed gateway ping looks dramatic. Decide whether the evidence is enough to declare an outage.</p></div>
+        <div class="difficulty">Challenge</div>
+      </div>
+      <div class="alert-banner">ALERT · GATEWAY PING · 100% PACKET LOSS</div>
+      <div class="evidence-board">
+        <div class="evidence-row"><span>Gateway ping</span><strong class="bad">No response</strong></div>
+        <div class="evidence-row" id="routeEvidence"><span>Route</span><strong>Unknown</strong></div>
+        <div class="evidence-row" id="beaconEvidence"><span>Grid Beacon</span><strong>Unknown</strong></div>
+        <div class="evidence-row" id="appEvidence"><span>Application</span><strong>Unknown</strong></div>
+        <div class="evidence-row" id="dnsEvidence"><span>DNS</span><strong>Unknown</strong></div>
+      </div>
+      <div class="test-controls">
+        <button class="test-btn" data-test="route">Run ip route</button><button class="test-btn" data-test="beacon">Ping Grid Beacon</button>
+        <button class="test-btn" data-test="app">Curl Grid Beacon</button><button class="test-btn" data-test="dns">Test DNS</button>
+      </div>
+      <div class="verdict-panel">
+        <p>Can you defend <strong>“the whole network is down”</strong>?</p>
+        <div class="choice-row"><button class="choice-btn" id="declareOutage">Yes — declare outage</button><button class="choice-btn" id="rejectOutage">No — evidence says otherwise</button></div>
+        <div class="feedback" id="networkFeedback" role="status"></div>
+      </div>
+    </section>
+
+    <section class="mission" id="mission-6">
+      <div class="mission-heading">
+        <div><div class="mission-kicker">Mission 06 · SSH Reasoning</div><h2>Door 22</h2>
+        <p>Decide which lock failed: reaching the machine, or proving identity.</p></div>
+        <div class="difficulty">Practice</div>
+      </div>
+      <div class="door-scene">
+        <div class="door"><div class="door-number">22</div><button class="lock-control" id="reachLock">REACH IT · ?</button><button class="lock-control" id="proveLock">PROVE IT · ?</button></div>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-label">Evidence</div><pre class="evidence-terminal" id="doorEvidence"></pre>
+        <button class="primary-btn" id="checkDoor">Check Diagnosis</button>
+        <div class="feedback" id="doorFeedback" role="status"></div>
+      </div>
+    </section>
+
+    <section class="mission" id="mission-7">
+      <div class="mission-heading">
+        <div><div class="mission-kicker">Mission 07 · Analyst Thinking</div><h2>Build the Incident Board</h2>
+        <p>Sort evidence into facts, assumptions, and the next test.</p></div>
+        <div class="difficulty">Challenge</div>
+      </div>
+      <div class="incident-board">
+        <div class="incident-column" data-bucket="facts"><h3>FACTS</h3><div class="bucket"></div></div>
+        <div class="incident-column" data-bucket="assumptions"><h3>ASSUMPTIONS</h3><div class="bucket"></div></div>
+        <div class="incident-column" data-bucket="next"><h3>NEXT TEST</h3><div class="bucket"></div></div>
+      </div>
+      <div class="incident-cards" id="incidentCards"></div>
+      <div class="feedback" id="incidentFeedback" role="status"></div>
+    </section>
+
+    <section class="mission" id="mission-8">
+      <div class="mission-heading">
+        <div><div class="mission-kicker">Mission 08 · Professional Communication</div><h2>Write the Analyst Statement</h2>
+        <p>Turn a vague complaint into an evidence-based technical statement.</p></div>
+        <div class="difficulty">Final Mission</div>
+      </div>
+      <div class="statement-builder">
+        <div class="weak-statement">“The network is broken.”</div><div class="builder-arrow">↓</div>
+        <textarea id="analystStatement" rows="7" placeholder="Write a concise analyst statement using the evidence..."></textarea>
+        <div class="statement-checks">
+          <label><input type="checkbox" id="checkAddress"> Mentions valid addressing/routing</label>
+          <label><input type="checkbox" id="checkBeacon"> Mentions known-good service evidence</label>
+          <label><input type="checkbox" id="checkAuth"> Distinguishes authentication from network failure</label>
+        </div>
+        <button class="primary-btn" id="completeMission">Complete Live Mission</button>
+        <div class="feedback" id="finalFeedback" role="status"></div>
+      </div>
+    </section>
+
+    <section class="mission finale" id="finale">
+      <div class="finale-skyline"><div class="finale-copy">
+        <div class="eyebrow">Mission Complete</div>
+        <h2>The tools got real. The evidence got messier. The method stayed the same.</h2>
+        <p>You reached Cloud Heights by making claims the evidence could support.</p>
+        <div class="skills-row"><span>Addressing</span><span>Routing</span><span>DNS</span><span>SSH</span><span>Authentication</span><span>Evidence</span></div>
+      </div></div>
+    </section>
+  </main>
+
+  <footer>CyberVisionaries Institute · CyberFoundations · Live Mission</footer>
+  <script src="script.js"></script>
+</body>
+</html>
